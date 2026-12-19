@@ -11,7 +11,7 @@ def render(chart, values = nil)
   output, status = Open3.capture2e(*args)
   raise "helm template failed:\n#{output}" unless status.success?
 
-  YAML.safe_load_stream(output).compact
+  output.split(/^---[ \t]*\r?$/).filter_map { |document| YAML.safe_load(document) }
 end
 
 def resource(resources, kind)
