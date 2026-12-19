@@ -4,6 +4,9 @@ server:
   port: 1059
   prometheusPort: 9159
   threadPoolSize: 200
+  # Optional settings are omitted when null, leaving their defaults to the server image.
+  virtualThreadsEnabled: null
+  maxConcurrentRequests: null
   maxRequestSize: 4194304
   connectionIdleTimeout: "30000"
   circuitBreakerTimeout: "60000"
@@ -13,6 +16,16 @@ server:
   opentelemetry:
     enabled: true
     endpoint: ""
+    grpcMetricsEnabled: null
+    poolMetricsEnabled: null
+    cacheMetricsEnabled: null
+    circuitBreakerMetricsEnabled: null
+  tracing:
+    enabled: null
+    endpoint: null
+    exporter: null
+    serviceName: null
+    sampleRate: null
   slowQuerySegregation:
     enabled: true
     slowSlotPercentage: 20
@@ -20,8 +33,69 @@ server:
     slowSlotTimeout: 120000
     fastSlotTimeout: 60000
     updateGlobalAvgInterval: 300
+    classificationMode: null
+    slowQueryThresholdMs: null
+    minimumSlowQueryMs: null
+    slowMultiplier: null
+    recoveryMultiplier: null
+    minSamples: null
+    baselinePercentile: null
+    baselineRefreshIntervalSeconds: null
+  admissionControl:
+    maxQueueDepth: null
+  sessionCleanup:
+    enabled: null
+    timeoutMinutes: null
+    intervalMinutes: null
+  multinode:
+    poolRebalancingEnabled: null
+    healthVoteWindowMs: null
+  lob:
+    keepUntilSessionEnd: null
+  resultset:
+    rowsPerBlock: null
+  statementCache:
+    enabled: null
+    maxSize: null
+    sqlLimit: null
+    serverPrepare: null
+    prepareThreshold: null
+  xaStatementCache:
+    enabled: null
+    maxSize: null
+    sqlLimit: null
+    serverPrepare: null
+    prepareThreshold: null
+  sqlEnhancer:
+    enabled: null
+    mode: null
+    dialect: null
+    targetDialect: null
+    logOptimizations: null
+    rules: null
+    optimizationTimeout: null
+    cacheEnabled: null
+    cacheSize: null
+    failOnValidationError: null
+    schema:
+      refreshEnabled: null
+      refreshIntervalHours: null
+      loadTimeoutSeconds: null
+      fallbackEnabled: null
+  tls:
+    enabled: null
+    keystorePath: null
+    keystoreType: null
+    truststorePath: null
+    truststoreType: null
+    clientAuthRequired: null
   logLevel: INFO
   driversPath: "./ojp-libs"
+
+# Use Kubernetes Secrets for passwords, and volumes for TLS keystores/truststores.
+envFrom: []
+extraVolumes: []
+extraVolumeMounts: []
 
 image:
   repository: rrobetti/ojp

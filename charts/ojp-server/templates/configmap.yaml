@@ -15,6 +15,7 @@ data:
   OJP_SERVER_CIRCUITBREAKERTHRESHOLD: {{ .Values.server.circuitBreakerThreshold | quote }}
   OJP_SERVER_ALLOWEDIPS: {{ .Values.server.allowedIps | quote }}
   OJP_PROMETHEUS_ALLOWEDIPS: {{ .Values.server.prometheusAllowedIps | quote }}
+  OJP_TELEMETRY_ENABLED: {{ .Values.server.opentelemetry.enabled | quote }}
   OJP_OPENTELEMETRY_ENABLED: {{ .Values.server.opentelemetry.enabled | quote }}
   OJP_OPENTELEMETRY_ENDPOINT: {{ .Values.server.opentelemetry.endpoint | quote }}
   OJP_SERVER_SLOWQUERYSEGREGATION_ENABLED: {{ .Values.server.slowQuerySegregation.enabled | quote }}
@@ -25,3 +26,68 @@ data:
   OJP_SERVER_SLOWQUERYSEGREGATION_UPDATEGLOBALAVGINTERVAL: {{ .Values.server.slowQuerySegregation.updateGlobalAvgInterval | quote }}
   OJP_SERVER_LOGLEVEL: {{ .Values.server.logLevel | quote }}
   OJP_LIBS_PATH: {{ .Values.server.driversPath | quote }}
+  {{- $s := .Values.server }}
+  {{- $optional := dict
+    "OJP_SERVER_VIRTUALTHREADS_ENABLED" $s.virtualThreadsEnabled
+    "OJP_SERVER_MAXCONCURRENTREQUESTS" $s.maxConcurrentRequests
+    "OJP_TELEMETRY_GRPC_METRICS_ENABLED" $s.opentelemetry.grpcMetricsEnabled
+    "OJP_TELEMETRY_POOL_METRICS_ENABLED" $s.opentelemetry.poolMetricsEnabled
+    "OJP_TELEMETRY_CACHE_METRICS_ENABLED" $s.opentelemetry.cacheMetricsEnabled
+    "OJP_TELEMETRY_CIRCUITBREAKER_ENABLED" $s.opentelemetry.circuitBreakerMetricsEnabled
+    "OJP_TRACING_ENABLED" $s.tracing.enabled
+    "OJP_TRACING_ENDPOINT" $s.tracing.endpoint
+    "OJP_TRACING_EXPORTER" $s.tracing.exporter
+    "OJP_TRACING_SERVICENAME" $s.tracing.serviceName
+    "OJP_TRACING_SAMPLERATE" $s.tracing.sampleRate
+    "OJP_SERVER_SLOWQUERYSEGREGATION_CLASSIFICATIONMODE" $s.slowQuerySegregation.classificationMode
+    "OJP_SERVER_SLOWQUERYSEGREGATION_SLOWQUERYTHRESHOLDMS" $s.slowQuerySegregation.slowQueryThresholdMs
+    "OJP_SERVER_SLOWQUERYSEGREGATION_MINIMUMSLOWQUERYMS" $s.slowQuerySegregation.minimumSlowQueryMs
+    "OJP_SERVER_SLOWQUERYSEGREGATION_SLOWMULTIPLIER" $s.slowQuerySegregation.slowMultiplier
+    "OJP_SERVER_SLOWQUERYSEGREGATION_RECOVERYMULTIPLIER" $s.slowQuerySegregation.recoveryMultiplier
+    "OJP_SERVER_SLOWQUERYSEGREGATION_MINSAMPLES" $s.slowQuerySegregation.minSamples
+    "OJP_SERVER_SLOWQUERYSEGREGATION_BASELINEPERCENTILE" $s.slowQuerySegregation.baselinePercentile
+    "OJP_SERVER_SLOWQUERYSEGREGATION_BASELINEREFRESHINTERVALSECONDS" $s.slowQuerySegregation.baselineRefreshIntervalSeconds
+    "OJP_SERVER_ADMISSIONCONTROL_MAXQUEUEDEPTH" $s.admissionControl.maxQueueDepth
+    "OJP_SERVER_SESSIONCLEANUP_ENABLED" $s.sessionCleanup.enabled
+    "OJP_SERVER_SESSIONCLEANUP_TIMEOUTMINUTES" $s.sessionCleanup.timeoutMinutes
+    "OJP_SERVER_SESSIONCLEANUP_INTERVALMINUTES" $s.sessionCleanup.intervalMinutes
+    "OJP_SERVER_MULTINODE_POOLREBALANCING_ENABLED" $s.multinode.poolRebalancingEnabled
+    "OJP_SERVER_MULTINODE_HEALTHVOTEWINDOWMS" $s.multinode.healthVoteWindowMs
+    "OJP_SERVER_LOB_KEEPUNTILSESSIONEND" $s.lob.keepUntilSessionEnd
+    "OJP_RESULTSET_ROWSPERBLOCK" $s.resultset.rowsPerBlock
+    "OJP_CONNECTION_POOL_STATEMENTCACHE_ENABLED" $s.statementCache.enabled
+    "OJP_CONNECTION_POOL_STATEMENTCACHE_MAXSIZE" $s.statementCache.maxSize
+    "OJP_CONNECTION_POOL_STATEMENTCACHE_SQLLIMIT" $s.statementCache.sqlLimit
+    "OJP_CONNECTION_POOL_STATEMENTCACHE_SERVERPREPARE" $s.statementCache.serverPrepare
+    "OJP_CONNECTION_POOL_STATEMENTCACHE_PREPARETHRESHOLD" $s.statementCache.prepareThreshold
+    "OJP_XA_CONNECTION_POOL_STATEMENTCACHE_ENABLED" $s.xaStatementCache.enabled
+    "OJP_XA_CONNECTION_POOL_STATEMENTCACHE_MAXSIZE" $s.xaStatementCache.maxSize
+    "OJP_XA_CONNECTION_POOL_STATEMENTCACHE_SQLLIMIT" $s.xaStatementCache.sqlLimit
+    "OJP_XA_CONNECTION_POOL_STATEMENTCACHE_SERVERPREPARE" $s.xaStatementCache.serverPrepare
+    "OJP_XA_CONNECTION_POOL_STATEMENTCACHE_PREPARETHRESHOLD" $s.xaStatementCache.prepareThreshold
+    "OJP_SQL_ENHANCER_ENABLED" $s.sqlEnhancer.enabled
+    "OJP_SQL_ENHANCER_MODE" $s.sqlEnhancer.mode
+    "OJP_SQL_ENHANCER_DIALECT" $s.sqlEnhancer.dialect
+    "OJP_SQL_ENHANCER_TARGETDIALECT" $s.sqlEnhancer.targetDialect
+    "OJP_SQL_ENHANCER_LOGOPTIMIZATIONS" $s.sqlEnhancer.logOptimizations
+    "OJP_SQL_ENHANCER_RULES" $s.sqlEnhancer.rules
+    "OJP_SQL_ENHANCER_OPTIMIZATIONTIMEOUT" $s.sqlEnhancer.optimizationTimeout
+    "OJP_SQL_ENHANCER_CACHEENABLED" $s.sqlEnhancer.cacheEnabled
+    "OJP_SQL_ENHANCER_CACHESIZE" $s.sqlEnhancer.cacheSize
+    "OJP_SQL_ENHANCER_FAILONVALIDATIONERROR" $s.sqlEnhancer.failOnValidationError
+    "OJP_SQL_ENHANCER_SCHEMA_REFRESH_ENABLED" $s.sqlEnhancer.schema.refreshEnabled
+    "OJP_SQL_ENHANCER_SCHEMA_REFRESH_INTERVAL_HOURS" $s.sqlEnhancer.schema.refreshIntervalHours
+    "OJP_SQL_ENHANCER_SCHEMA_LOAD_TIMEOUT_SECONDS" $s.sqlEnhancer.schema.loadTimeoutSeconds
+    "OJP_SQL_ENHANCER_SCHEMA_FALLBACK_ENABLED" $s.sqlEnhancer.schema.fallbackEnabled
+    "OJP_SERVER_TLS_ENABLED" $s.tls.enabled
+    "OJP_SERVER_TLS_KEYSTORE_PATH" $s.tls.keystorePath
+    "OJP_SERVER_TLS_KEYSTORE_TYPE" $s.tls.keystoreType
+    "OJP_SERVER_TLS_TRUSTSTORE_PATH" $s.tls.truststorePath
+    "OJP_SERVER_TLS_TRUSTSTORE_TYPE" $s.tls.truststoreType
+    "OJP_SERVER_TLS_CLIENTAUTHREQUIRED" $s.tls.clientAuthRequired
+  }}
+  {{- range $name, $value := $optional }}
+  {{- if ne $value nil }}
+  {{ $name }}: {{ $value | quote }}
+  {{- end }}
+  {{- end }}
