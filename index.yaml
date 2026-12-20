@@ -3,6 +3,23 @@ entries:
   ojp-server:
   - apiVersion: v2
     appVersion: 0.1.0-beta
+    created: "2026-12-20T01:36:59.468207195Z"
+    description: A OJP Server Helm chart for Kubernetes
+    digest: 3a77d800100a4c97cd98def03a9fd92becfcf19f2dd8ac5b21624f5b39edec4b
+    home: https://github.com/Open-J-Proxy/ojp-helm
+    icon: https://raw.githubusercontent.com/Open-J-Proxy/ojp/refs/heads/main/documents/images/ojp_logo.png
+    maintainers:
+    - name: rrobetti
+      url: https://github.com/rrobetti
+    - name: petruki
+      url: https://github.com/petruki
+    name: ojp-server
+    type: application
+    urls:
+    - https://github.com/Open-J-Proxy/ojp-helm/releases/download/ojp-server-0.1.6/ojp-server-0.1.6.tgz
+    version: 0.1.6
+  - apiVersion: v2
+    appVersion: 0.1.0-beta
     created: "2026-01-08T22:31:35.207096944Z"
     description: A OJP Server Helm chart for Kubernetes
     digest: fcf49ed08578d459e2623f6a7bd645fdc92a3a60d14bd8cdc4c4c03b1303c413
@@ -69,4 +86,4 @@ entries:
     urls:
     - https://github.com/Open-JDBC-Proxy/ojp-helm/releases/download/ojp-server-0.1.1/ojp-server-0.1.1.tgz
     version: 0.1.1
-generated: "2026-01-08T22:31:35.207123173Z"
+generated: "2026-12-20T01:36:59.468231529Z"
