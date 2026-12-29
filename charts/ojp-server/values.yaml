@@ -3,31 +3,29 @@ replicaCount: 3
 server:
   port: 1059
   prometheusPort: 9159
-  virtualThreads:
-    enabled: false
   threadPoolSize: 200
+  # Optional settings are omitted when null, leaving their defaults to the server image.
+  virtualThreadsEnabled: null
+  maxConcurrentRequests: null
   maxRequestSize: 4194304
   connectionIdleTimeout: "30000"
-  maxConcurrentRequests: 200
   circuitBreakerTimeout: "60000"
   circuitBreakerThreshold: 3
   allowedIps: "0.0.0.0/0"
   prometheusAllowedIps: "0.0.0.0/0"
-  multinode:
-    poolRebalancing:
-      enabled: true
-    healthVoteWindowMs: 10000
   opentelemetry:
     enabled: true
     endpoint: ""
-    circuitBreaker:
-      enabled: true
-    tracing:
-      enabled: false
-      exporter: "zipkin"
-      endpoint: "http://localhost:9411/api/v2/spans"
-      serviceName: "ojp-server"
-      sampleRate: 1.0
+    grpcMetricsEnabled: null
+    poolMetricsEnabled: null
+    cacheMetricsEnabled: null
+    circuitBreakerMetricsEnabled: null
+  tracing:
+    enabled: null
+    endpoint: null
+    exporter: null
+    serviceName: null
+    sampleRate: null
   slowQuerySegregation:
     enabled: true
     slowSlotPercentage: 20
@@ -35,39 +33,69 @@ server:
     slowSlotTimeout: 120000
     fastSlotTimeout: 60000
     updateGlobalAvgInterval: 300
-    classificationMode: RELATIVE_FAST_BASELINE
-    slowQueryThresholdMs: 1000
-    minimumSlowQueryMs: 100
-    slowMultiplier: 5.0
-    recoveryMultiplier: 3.0
-    minSamples: 20
-    baselinePercentile: 50
-    baselineRefreshIntervalSeconds: 10
+    classificationMode: null
+    slowQueryThresholdMs: null
+    minimumSlowQueryMs: null
+    slowMultiplier: null
+    recoveryMultiplier: null
+    minSamples: null
+    baselinePercentile: null
+    baselineRefreshIntervalSeconds: null
   admissionControl:
-    maxQueueDepth: 0
-  resultSet:
-    rowsPerBlock: 100
+    maxQueueDepth: null
+  sessionCleanup:
+    enabled: null
+    timeoutMinutes: null
+    intervalMinutes: null
+  multinode:
+    poolRebalancingEnabled: null
+    healthVoteWindowMs: null
   lob:
-    keepUntilSessionEnd: true
-  connection:
-    pool:
-      leakDetectionThreshold: 0
+    keepUntilSessionEnd: null
+  resultset:
+    rowsPerBlock: null
+  statementCache:
+    enabled: null
+    maxSize: null
+    sqlLimit: null
+    serverPrepare: null
+    prepareThreshold: null
+  xaStatementCache:
+    enabled: null
+    maxSize: null
+    sqlLimit: null
+    serverPrepare: null
+    prepareThreshold: null
   sqlEnhancer:
-    enabled: false
+    enabled: null
+    mode: null
+    dialect: null
+    targetDialect: null
+    logOptimizations: null
+    rules: null
+    optimizationTimeout: null
+    cacheEnabled: null
+    cacheSize: null
+    failOnValidationError: null
     schema:
-      refresh:
-        enabled: true
-        intervalHours: 24
-      loadTimeoutSeconds: 30
-      fallbackEnabled: true
+      refreshEnabled: null
+      refreshIntervalHours: null
+      loadTimeoutSeconds: null
+      fallbackEnabled: null
+  tls:
+    enabled: null
+    keystorePath: null
+    keystoreType: null
+    truststorePath: null
+    truststoreType: null
+    clientAuthRequired: null
   logLevel: INFO
-  log:
-    file: logs/ojp-server.log
-    fileNamePattern: logs/ojp-server.%d{yyyy-MM-dd}.log
-    maxHistory: 30
-    totalSizeCap: 1GB
-    pattern: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
   driversPath: "./ojp-libs"
+
+# Use Kubernetes Secrets for passwords, and volumes for TLS keystores/truststores.
+envFrom: []
+extraVolumes: []
+extraVolumeMounts: []
 
 image:
   repository: rrobetti/ojp
