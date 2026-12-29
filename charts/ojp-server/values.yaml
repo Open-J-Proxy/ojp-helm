@@ -3,13 +3,20 @@ replicaCount: 3
 server:
   port: 1059
   prometheusPort: 9159
+  virtualThreads:
+    enabled: false
   threadPoolSize: 200
   maxRequestSize: 4194304
   connectionIdleTimeout: "30000"
+  maxConcurrentRequests: 200
   circuitBreakerTimeout: "60000"
   circuitBreakerThreshold: 3
   allowedIps: "0.0.0.0/0"
   prometheusAllowedIps: "0.0.0.0/0"
+  multinode:
+    poolRebalancing:
+      enabled: true
+    healthVoteWindowMs: 10000
   opentelemetry:
     enabled: true
     endpoint: ""
@@ -28,7 +35,38 @@ server:
     slowSlotTimeout: 120000
     fastSlotTimeout: 60000
     updateGlobalAvgInterval: 300
+    classificationMode: RELATIVE_FAST_BASELINE
+    slowQueryThresholdMs: 1000
+    minimumSlowQueryMs: 100
+    slowMultiplier: 5.0
+    recoveryMultiplier: 3.0
+    minSamples: 20
+    baselinePercentile: 50
+    baselineRefreshIntervalSeconds: 10
+  admissionControl:
+    maxQueueDepth: 0
+  resultSet:
+    rowsPerBlock: 100
+  lob:
+    keepUntilSessionEnd: true
+  connection:
+    pool:
+      leakDetectionThreshold: 0
+  sqlEnhancer:
+    enabled: false
+    schema:
+      refresh:
+        enabled: true
+        intervalHours: 24
+      loadTimeoutSeconds: 30
+      fallbackEnabled: true
   logLevel: INFO
+  log:
+    file: logs/ojp-server.log
+    fileNamePattern: logs/ojp-server.%d{yyyy-MM-dd}.log
+    maxHistory: 30
+    totalSizeCap: 1GB
+    pattern: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
   driversPath: "./ojp-libs"
 
 image:

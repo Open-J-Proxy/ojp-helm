@@ -74,14 +74,18 @@ helm uninstall ojp-server --namespace ojp
 | Name                       | Description                                    | Value                  |
 | -------------------------- | ---------------------------------------------- | ---------------------- |
 | `server.port`            | OJP Server Port (main application port for client connections) | `1059`     |
-| `server.prometheusPort`  | OJP Server Prometheus Port (metrics only, not for client connections) | `9090` |
+| `server.prometheusPort`  | OJP Server Prometheus Port (metrics only, not for client connections) | `9159` |
+| `server.virtualThreads.enabled` | Enable Java virtual threads for request handling | `false` |
 | `server.threadPoolSize`  | OJP Server Thread Pool Size                   | `200`                  |
 | `server.maxRequestSize`  | OJP Server Max Request Size                   | `4194304`              |
 | `server.connectionIdleTimeout` | OJP Server Connection Idle Timeout | `30000`               |
+| `server.maxConcurrentRequests` | Global hard cap on concurrent in-flight requests (`0` disables cap) | `200` |
 | `server.circuitBreakerTimeout` | OJP Server Circuit Breaker Timeout | `60000`               |
 | `server.circuitBreakerThreshold` | OJP Server Circuit Breaker Threshold | `3`               |
 | `server.allowedIps`       | OJP Server Allowed IPs                        | `0.0.0.0/0`           |
 | `server.prometheusAllowedIps` | OJP Server Prometheus Allowed IPs | `0.0.0.0/0`           |
+| `server.multinode.poolRebalancing.enabled` | Enable multinode pool rebalancing | `true` |
+| `server.multinode.healthVoteWindowMs` | DOWN-vote window before pool resize (ms) | `10000` |
 | `server.opentelemetry.enabled` | OJP Server telemetry master switch   | `true`                |
 | `server.opentelemetry.endpoint` | OJP Server OpenTelemetry Endpoint | `` |
 | `server.opentelemetry.circuitBreaker.enabled` | OJP Server Circuit Breaker metrics enabled | `true` |
@@ -96,7 +100,29 @@ helm uninstall ojp-server --namespace ojp
 | `server.slowQuerySegregation.slowSlotTimeout` | OJP Server Slow Query Segregation Slow Slot Timeout | `120000` |
 | `server.slowQuerySegregation.fastSlotTimeout` | OJP Server Slow Query Segregation Fast Slot Timeout | `60000` |
 | `server.slowQuerySegregation.updateGlobalAvgInterval` | OJP Server Slow Query Segregation Update Global Average Interval | `300` |
+| `server.slowQuerySegregation.classificationMode` | Slow query classification mode (`RELATIVE_FAST_BASELINE` or `ABSOLUTE_THRESHOLD`) | `RELATIVE_FAST_BASELINE` |
+| `server.slowQuerySegregation.slowQueryThresholdMs` | Deterministic threshold for `ABSOLUTE_THRESHOLD` mode (ms) | `1000` |
+| `server.slowQuerySegregation.minimumSlowQueryMs` | Minimum average latency required before relative-mode slow classification (ms) | `100` |
+| `server.slowQuerySegregation.slowMultiplier` | Relative-mode multiplier to classify as slow | `5.0` |
+| `server.slowQuerySegregation.recoveryMultiplier` | Relative-mode multiplier to recover from slow to fast | `3.0` |
+| `server.slowQuerySegregation.minSamples` | Minimum samples before classification | `20` |
+| `server.slowQuerySegregation.baselinePercentile` | Percentile used to compute fast baseline (1-99) | `50` |
+| `server.slowQuerySegregation.baselineRefreshIntervalSeconds` | Baseline refresh interval in seconds (`0` = recompute each check) | `10` |
+| `server.admissionControl.maxQueueDepth` | Max admission waiters before fail-fast overload (`0` = auto) | `0` |
+| `server.resultSet.rowsPerBlock` | Number of rows packed in each streaming block | `100` |
+| `server.lob.keepUntilSessionEnd` | Keep LOB references until session end | `true` |
+| `server.connection.pool.leakDetectionThreshold` | HikariCP leak detection threshold in ms (`0` = disabled) | `0` |
 | `server.logLevel`        | OJP Server Log Level                       | `INFO`                |
+| `server.log.file`        | Log file location                       | `logs/ojp-server.log` |
+| `server.log.fileNamePattern` | Rolling log file pattern            | `logs/ojp-server.%d{yyyy-MM-dd}.log` |
+| `server.log.maxHistory`  | Number of days to keep log files       | `30` |
+| `server.log.totalSizeCap`| Total size cap for all log files       | `1GB` |
+| `server.log.pattern`     | Log message pattern                     | `%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n` |
+| `server.sqlEnhancer.enabled` | Enable SQL enhancer (not recommended) | `false` |
+| `server.sqlEnhancer.schema.refresh.enabled` | Enable automatic schema metadata refresh | `true` |
+| `server.sqlEnhancer.schema.refresh.intervalHours` | Hours between automatic schema refreshes | `24` |
+| `server.sqlEnhancer.schema.loadTimeoutSeconds` | Timeout for schema loading (seconds) | `30` |
+| `server.sqlEnhancer.schema.fallbackEnabled` | Enable fallback to generic schema on load failure | `true` |
 | `server.driversPath`     | OJP Server External Libraries Directory Path | `./ojp-libs`          |
 
 
